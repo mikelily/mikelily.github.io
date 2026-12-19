@@ -54,9 +54,10 @@ const noteID=i=>(i<15?'sd':'fm')+'.html#s'+String(i<15?i+1:i-14).padStart(2,'0')
 // 保留原有工具編號，讓舊的場次與工具連結繼續有效。
 const activeTools=links.flatMap((item,i)=>item?[[...item,i]]:[])
 const toolNames=['全部','GitHub','講者與活動','音樂與影音','模型與開發','硬體與文件']
-function toolGroup(i){return links[i][1].includes('github.com')?1:[0,1,3,11,20,26,31,35,44].includes(i)?2:[9,12,24,27,28,30,34,36,50].includes(i)?3:[14,15,16,17,18,29,39].includes(i)?5:4}
+function toolGroup(i){return links[i][1].includes('github.com')?1:[0,1,3,11,20,26,31,35,44,51,54,55,56,57].includes(i)?2:[9,12,24,27,28,30,34,36,50,52,53].includes(i)?3:[14,15,16,17,18,29,39].includes(i)?5:4}
 function filters(arr){return '<div class="tabs" id="filter">'+arr.map((s,i)=>'<button data-i="'+i+'" class="'+(!i?'active':'')+'">'+s+'</button>').join('')+'</div>'}
-function toolsPage(){return lib('tools')+intro('AI 工具庫','包含講者作品與補充文件。點工具名稱前往官網，點人名回到介紹這項工具的段落。')+filters(toolNames)+activeTools.map(([l,u,i])=>'<div class="tool" data-cat="'+toolGroup(i)+'" id="t'+i+'">'+out(u,l)+'<small>'+notes.map((n,j)=>n[6].includes(i)?'<a href="'+noteID(j)+'">'+n[1]+' →</a>':'').join('')+'</small></div>').join('')}
+const toolTips={52:'從八小節開始寫和弦與旋律，準備 Suno 提示詞和 WAV 音檔。',53:'依心情、速度或拍號找旋律，試聽原曲、查看和弦圖譜，再改編自己的版本。'}
+function toolsPage(){return lib('tools')+intro('AI 工具庫','包含講者作品與補充文件。點工具名稱前往官網，點人名回到介紹這項工具的段落。')+filters(toolNames)+activeTools.map(([l,u,i])=>'<div class="tool" data-cat="'+toolGroup(i)+'" id="t'+i+'">'+out(u,l)+(toolTips[i]?'<p>'+toolTips[i]+'</p>':'')+'<small>'+notes.map((n,j)=>n[6].includes(i)?'<a href="'+noteID(j)+'">'+n[1]+' →</a>':'').join('')+'</small></div>').join('')}
 function guide(i){if(!guides[i])return lib('guide')+intro('實作教學')+'<div class="section">'+tutorials()+'</div>'
  const [t,d,img,steps,prompt,r]=guides[i];return lib('guide')+'<article>'+intro(t,d)+steps.map((s,i)=>'<p><time>0'+(i+1)+'</time>'+s+'</p>').join('')+'<aside><b>可以這樣交代給 AI</b><p>'+prompt+'</p><button class="a" id="copy">複製提示詞</button></aside>'+ref(r)+'</article>'}
 function catalog(){const cats=['全部',...new Set(projects.map(x=>x[0]))];return intro('作品分享','我們做過的網站與小實驗，點選後會在新分頁開啟。')+filters(cats)+'<div class="grid">'+projects.map(([g,t,d,s,img])=>img?'<div data-cat="'+cats.indexOf(g)+'">'+tile(t,d,img,base(s))+'</div>':'').join('')+'</div>'+projects.map(([g,t,d,s,img])=>!img?'<div data-cat="'+cats.indexOf(g)+'">'+show(t,d,base(s))+'</div>':'').join('')}
