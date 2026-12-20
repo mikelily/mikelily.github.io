@@ -34,16 +34,20 @@ function promptLibrary(id) {
       ${labPrompts.map((p,i)=>`<a href="#prompts/${p.id}" ${p===item?'aria-current="page"':''}><small>${String(i+1).padStart(2,'0')}</small>${p.title}</a>`).join('')}
     </div>
     <article>
-      <small>${item.guide==null?'音樂　/　完整流程':'Podcast　/　起手指令'}</small>
+      <small>${item.guide==null?'音樂　/　完整流程':'Podcast　/　完整流程'}</small>
       <h2>${item.title}</h2><p>${item.description}</p>
       ${item.note?`<p class="file-note">${item.note}</p>`:''}
-      <div class="prompt-actions"><button class="cta" aria-live="polite">複製指令</button>
-      ${item.guide==null?'':`<a class="a" href="#guide/${item.guide}">實作教學 →</a>`}</div>
-      <details><summary>查看完整指令</summary><pre></pre></details>
+      ${item.guide==null ? `
+      <div class="prompt-actions"><button class="cta" aria-live="polite">複製指令</button></div>
+      <details><summary>查看完整指令</summary><pre></pre></details>` : `
+      <div class="pod-links"><a href="#guide/${item.guide}">實作教學 →</a>${out(item.guide?penny:edit+'/#edits','示範網站')}</div>
+      <div class="pod-links">${podcastFiles(item.guide)}</div>
+      ${podcastCopies(item.guide)}`}
     </article>
   </div>`
 }
 function bindPrompts(id) {
+  if (selectedPrompt(id).guide!=null) return
   const pre = document.querySelector('.library pre')
   if (!pre) return
   pre.textContent = selectedPrompt(id).text

@@ -25,3 +25,34 @@
 .library summary:after{top:14px}
 .library pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;margin:0;max-width:66ch}
 @media(max-width:700px){.library{grid-template-columns:100%;gap:16px}.library .directory{position:static}.library .directory a{padding:9px 12px}.library article{padding:18px}.library-title{margin:10px 0 14px}}
+
+/* Podcast 實作教學與指令庫 */
+.pod{max-width:1020px;margin:auto;overflow-wrap:anywhere}
+.pod-hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:5%;padding:24px 0}
+.pod-hero h1{font-size:clamp(34px,4vw,54px);line-height:1.23;text-wrap:balance}
+.pod-hero img,.pod figure svg{display:block;width:100%;height:auto;border-radius:12px}
+.pod figure{margin:0;text-align:center}.pod figcaption{font-weight:bold;margin-bottom:10px}
+.pod figure p,.pod figure small{font-size:14px;color:var(--soft)}
+.pod section{padding:36px 0 28px;border-bottom:1px solid var(--line);scroll-margin-top:84px}
+.pod :is(.kicker,small,.step-output){color:var(--gold);font-size:15px}
+.pod h2{margin:8px 0 24px;font-size:clamp(24px,3vw,32px);line-height:1.4}
+.pod h3,.pod p{margin:6px 0 14px}.pod p,.pod dd{max-width:72ch}
+.pod dl{display:grid;grid-template-columns:22% 1fr;gap:24px}
+.pod dt,.pod li strong,.pod aside strong{color:var(--accent);font-size:19px;font-weight:650}.pod dd{margin:0}
+.pod ol{counter-reset:step;list-style:none;padding:0}
+.pod li{position:relative;padding:18px 0 8px 64px;border-top:1px solid var(--line)}
+.pod li:before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;left:0;top:18px;color:var(--accent);font-size:21px;font-weight:bold}
+.pod .faq summary{font-size:18px}.pod .faq p{color:var(--soft);margin-top:16px}
+.pod-links{display:flex;gap:12px 22px;align-items:center;flex-wrap:wrap;margin:20px 0}
+.pod-links a{color:var(--accent);font-weight:650}
+.pod .cta,.pod-row .cta{color:var(--bg)}
+.pod-copies{margin:20px 0 10px}
+.pod-row{position:relative;border-top:1px solid var(--line)}
+.pod-row details,.library .pod-row details{padding:0;border:0}
+.pod-row summary,.library .pod-row summary{padding:21px 92px 21px 28px;font-size:17px;line-height:1.5;color:var(--ink)}
+.pod-row summary:after,.library .pod-row summary:after{left:0;right:auto;top:21px;color:var(--accent)}
+.pod-row button.cta{position:absolute;right:0;top:11px;padding:8px 13px;min-height:44px;font-size:15px}
+.pod-row pre,.library .pod-row pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;padding:18px;border-left:3px solid var(--accent);background:var(--bg2);margin:0 0 18px}
+.library .pod-row pre{background:var(--bg)}
+.pod-copies [role=status]{font-size:14px;color:var(--accent)}
+@media(max-width:760px){.pod-hero,.pod dl{grid-template-columns:100%;gap:12px}.pod dd{margin-bottom:10px}.pod li{padding-left:40px}.pod-hero figure,.pod-hero img{max-width:420px;margin:auto}.pod section{padding:24px 0}.pod-row pre,.library .pod-row pre{padding:10px;font-size:16px}}

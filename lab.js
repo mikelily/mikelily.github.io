@@ -17,28 +17,14 @@ const projects=[
 ['實驗與工具','臺中政見試評','逐題比較政策選項，看看自己在意哪些議題。','taichung-policy-ballot-2026'],
 ['實驗與工具','開票觀測站','回顧 2026 年選舉資料的視覺化實驗。','taiwan-election-watch-2026']]
 const guides=[
-['用 Codex 剪 Podcast','先讓兩個人的時間對齊，再決定哪一句留下來。','podcast35',[
-'把每位講者的音軌從同一起點匯出，保留原檔。請 Codex 先列出格式、片長與同步點，抽聽開頭和結尾，排除越錄越歪的情況。',
-'第一次只縮短所有人同時安靜的區段。對全部音軌套用同一組剪點，保留短暫呼吸。若只有一人停下來聽，另一人的聲音仍需保留。',
-'第二次對照逐字稿，標記重講、被打斷或離題的地方。每筆記下原始時間、刪除理由和接回來的字句，先不要覆寫成品。',
-'把接點前後各約 20 秒做成剪前、剪後兩份試聽。檢查尾音、笑聲、對話節奏，再決定保留、調整或撤回。'],
-'請列出所有音軌共同的靜音候選，先輸出剪輯決策表和三段同步試聽，保留原音軌與時間碼。',[['完整步驟與工具箱',edit+'/codex'],['聽實際剪接',edit]]],
-['做一個找得到單集的 Podcast 網站','讓新聽眾一鍵開播，也讓老聽眾找得到曾聊過的那家店。','podcast-search',[
-'準備節目名稱、一句話介紹、公開主持人稱呼、封面與平台連結。把整個節目和最新一集的網址分開測試。',
-'有公開 RSS 就從它建立單集列表。也能先做試算表，每列放標題、日期、收聽網址、摘要、來賓與標籤。先拿三集測試。',
-'首頁顯示最新一集，讓搜尋同時比對標題、摘要和標籤。缺少封面的單集沿用節目圖，沒有資料的排行先不顯示。',
-'用手機搜尋一個只在摘要出現的地名，點進去確認是正確單集。再新增一列，測試首頁和搜尋結果會不會一起更新。'],
-'請用這份單集清單做手機優先的節目頁，依日期排序，可搜尋摘要和來賓。找不到時提供清除條件，缺少的下載數不要推估。',[['資料表與完整提示詞',penny+'/guide'],['Penny 喵喵 Talk 實例',penny]]],
+...podcastLessons.map(l=>[l.title,l.description,l.img,[],podcastData.texts[l.main],[]]),
 ['OnePrompt MV｜從一句話到有字幕的 MV','先定一個物件、一個動作和結尾的轉折，再讓鏡頭跟著歌走。','year-end',[
 '只有一句題目，就先寫出誰在什麼地方做了什麼。若已有歌曲，直接確認使用哪一版音檔，核對歌詞與長度。',
 '為原創歌比較不同編曲，再用選定的 WAV 逐句對時。副歌重複出現也要分開記錄，避免把不同段落配到同一鏡。',
 '把時間、歌詞、角色、景別和動作排成分鏡表。先統計重複角色與場景，定好造型、光線與代表鏡頭，再製作其餘片段。',
 '先剪一小段看轉場與節拍。字幕、標題與影像分層保存，修改第七鏡或一個錯字時，就能只重做受影響的部分。'],
 '請先把這首歌拆成分鏡表，逐列標示時間、畫面主體、動作與轉場。列出可共用的角色設定和預估生成量，先不要送出付費生成。',[['GitHub 製作筆記',gh],['跨年 MV 實例','https://youtu.be/drVlO2U15pE'],['逐鏡拆解',gh+'/blob/main/YEAR-END.md']]]]
-labPrompts.push(...['edit','site'].map((id,i)=>({
- id,guide:i,title:guides[i][0],text:guides[i][4],note:'',
- description:['找出多軌共同的靜音，先做三段同步試聽，再決定要不要剪。','把單集清單做成手機版節目頁，讓聽眾用來賓名字或摘要關鍵字找節目。'][i]
-})))
+labPrompts.push(...podcastLessons.map((lesson,guide)=>({...lesson,guide})))
 const channels=[
 ['Luna Tabby Tales','從每日讀經到原創詩歌，挑一首陪今天的你。',[['YouTube',yt+'LunaTabbyTales'],['每日詩歌網站',base('luna-tabby-tales-worship')]]],
 ['Luna Tabby Tarot｜塔羅練習中','用生活故事練習讀懂一張牌。Podcast 專屬網站籌備中。',[['YouTube',yt+'LunaTabbyTarot'],['Apple Podcasts',apple+'6846467031'],['節目序章','https://youtu.be/QAXvpxK97ng']]],
@@ -63,9 +49,8 @@ function filters(arr){return '<div class="tabs" id="filter">'+arr.map((s,i)=>'<b
 const toolTips={52:'從八小節開始寫和弦與旋律，準備 Suno 提示詞和 WAV 音檔。',53:'依心情、速度或拍號找旋律，試聽原曲、查看和弦圖譜，再改編自己的版本。'}
 function toolsPage(){return lib('tools')+intro('AI 工具庫','包含講者作品與補充文件。點工具名稱前往官網，點人名回到介紹這項工具的段落。')+filters(toolNames)+activeTools.map(([l,u,i])=>'<div class="tool" data-cat="'+toolGroup(i)+'" id="t'+i+'">'+out(u,l)+(toolTips[i]?'<p>'+toolTips[i]+'</p>':'')+'<small>'+notes.map((n,j)=>n[6].includes(i)?'<a href="'+noteID(j)+'">'+n[1]+' →</a>':'').join('')+'</small></div>').join('')}
 function guide(i){if(!guides[i])return lib('guide')+intro('實作教學')+'<div class="section">'+tutorials()+'</div>'
- const related=labPrompts.find(p=>p.guide===Number(i))
- const back=related?'　<a class="a" href="#prompts/'+related.id+'">到指令庫查看 →</a>':''
- const [t,d,img,steps,prompt,r]=guides[i];return lib('guide')+'<article>'+intro(t,d)+steps.map((s,i)=>'<p><time>0'+(i+1)+'</time>'+s+'</p>').join('')+'<aside><b>可以這樣交代給 AI</b><p>'+prompt+'</p><button class="a" id="copy">複製提示詞</button>'+back+'</aside>'+ref(r)+'</article>'}
+ if(i==='0'||i==='1')return podcastGuide(Number(i))
+ const [t,d,img,steps,prompt,r]=guides[i];return lib('guide')+'<article>'+intro(t,d)+steps.map((s,i)=>'<p><time>0'+(i+1)+'</time>'+s+'</p>').join('')+'<aside><b>可以這樣交代給 AI</b><p>'+prompt+'</p><button class="a" id="copy">複製提示詞</button></aside>'+ref(r)+'</article>'}
 function catalog(){const cats=['全部',...new Set(projects.map(x=>x[0]))];return intro('作品分享','我們做過的網站與小實驗，點選後會在新分頁開啟。')+filters(cats)+'<div class="grid">'+projects.map(([g,t,d,s,img])=>img?'<div data-cat="'+cats.indexOf(g)+'">'+tile(t,d,img,base(s))+'</div>':'').join('')+'</div>'+projects.map(([g,t,d,s,img])=>!img?'<div data-cat="'+cats.indexOf(g)+'">'+show(t,d,base(s))+'</div>':'').join('')}
 const sticker=(x)=>'<a class="row line" href="'+x[1]+'" target="_blank" rel="noreferrer">'+(x[2]?'<img loading="lazy" alt="" src="'+x[2]+'">':'')+'<b>'+x[0]+'</b><span>LINE ↗</span></a>'
 const support=()=>intro('支持我們','如果一篇筆記省下你的摸索時間，或有一首歌剛好陪你度過了一晚，歡迎把它分享給朋友。')+'<section class="section">'+start('把我們帶進聊天室','line','看 14 套貼圖')+stickers.slice(0,3).map(sticker).join('')+'</section><section class="section"><h2>請我們喝杯咖啡</h2><p>點圖片放大，以對應 App 掃碼。送出前請自行確認收款對象、幣別與金額。</p><div class="grid qr">'+[['OKX Pay','okx-pay'],['Binance Pay','binance-pay']].map(([t,f])=>'<div><h3>'+t+'</h3><a target="_blank" href="assets/'+f+'.jpg"><img loading="lazy" alt="'+t+' 收款碼" src="assets/'+f+'.jpg"></a></div>').join('')+'</div></section><section class="section qr"><h2>OKX Card 申請邀請</h2><p>我自己有在用 OKX Card。最方便的是，暫時用不到的 USDG 放在 OKX Pay 裡可以累積獎勵，要買東西時，我就用 Apple Pay 感應付款。</p><div class="cardperks"><p><strong>4% 年化獎勵</strong>一般用戶完成身分驗證、啟用 Pay，並在 X Layer 持有至少 1 USDG，前 10,000 USDG 適用 4% 年化獎勵率。獎勵率會變動，並非保證利息。</p><p><strong>2% 消費回饋</strong>一般用戶用 OKX Card 扣款 USDG，符合資格的消費可獲 2% 回饋，每月上限為等值 5 美元的 USDG。</p></div><p>用 Android 的朋友也可以試試 Google Pay。把符合資格的 OKX Card 加入 Google 錢包，開啟 NFC 並設為預設感應支付錢包，就能在支援感應付款的店家使用。</p><p class="muted">可用功能與獎勵依地區、卡片及帳戶資格而異，請以 App 顯示為準。穩定幣仍有價格波動風險。</p><p>這是辦卡推薦連結，不會匯款給我們。若使用邀請碼 20026284，我們可能獲得推薦獎勵。</p><img loading="lazy" src="assets/okx-card.jpg" alt="OKX Card 申請邀請碼">'+ref([['前往申請','https://okx.com/join/20026284'],['手機支付','https://www.okx.com/zh-hant/help/whats-okx-card'],['年化獎勵','https://www.okx.com/zh-hant/help/adjustment-to-usdg-rewards-apy-in-okx-pay'],['回饋條件','https://www.okx.com/zh-hant/help/okx-card-cashback-program-faq'],['官方費用說明','https://www.okx.com/zh-hant/help/what-fees-apply-when-im-using-my-okx-card']])+'</section>'+show('訂閱與分享','到 YouTube、Podcast 聽聽我們，也歡迎轉貼給朋友。','#channels')
@@ -85,6 +70,7 @@ function render(){
  document.querySelectorAll('nav a').forEach(a=>{const current=a.hash==='#'+(['prompts','guide','sd','fm','tools'].includes(k)?'learn':k==='line'?'support':k);if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  main.innerHTML=k==='home'?home():'<div class="wrap page">'+pages[k](arg)+'</div>'
  if(k==='prompts')bindPrompts(arg)
+ if(k==='guide'||k==='prompts')bindPodcast()
  if($('#filter'))$('#filter').onclick=e=>{let b=e.target.closest('button');if(!b)return;document.querySelectorAll('#filter button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('[data-cat]').forEach(x=>x.hidden=b.dataset.i!=='0'&&x.dataset.cat!==b.dataset.i)}
  if($('#copy'))$('#copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(guides[arg][4]);b.textContent='已複製'}catch{window.getSelection().selectAllChildren($('aside p'));b.textContent='已選取，請複製'}}
  draw();main.focus({preventScroll:true});window.scrollTo(0,0)
