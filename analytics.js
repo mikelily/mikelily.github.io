@@ -43,7 +43,8 @@
     const title=article?document.title:($('main h1')?.textContent||'蒼月喵研究室')
     page={page_title:title,page_location:location.origin+(article?location.pathname:'/index.html?section='+last),content_group:last.split('/')[0]}
     gtag('set',page)
-    send('page_view',prev?{page_referrer:prev}:{})
+    // 首次載入交給 Google 代碼，只有文件內換頁另送 page_view。
+    if(prev)send('page_view',{page_referrer:prev})
     window.clarity('set','section',last)
   }
   function start(){
@@ -54,9 +55,9 @@
     window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)}
     window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'})
     gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
-    gtag('js',new Date())
-    gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false})
     view()
+    gtag('js',new Date())
+    gtag('config',id,{...page,allow_google_signals:false,allow_ad_personalization_signals:false})
     load('https://www.googletagmanager.com/gtag/js?id='+id)
     load('https://www.clarity.ms/tag/zw1nj6kzbl')
   }
