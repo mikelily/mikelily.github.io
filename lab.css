@@ -7,3 +7,21 @@
 .feature.tarot{background:#402752}.feature.reiki{background:#11463f}.feature.moon{grid-column:1/-1;background:#692538}
 .feature:is(.tarot,.moon,.reiki) canvas{mask-image:linear-gradient(90deg,transparent 15%,black 90%)}
 .feature:is(.tarot,.moon,.reiki) b{max-width:80%}
+
+.page:has(.library){padding-top:8px}
+.library-title{margin:16px 0 24px;font-size:clamp(28px,4vw,36px)}
+.library{display:grid;grid-template-columns:30% minmax(0,1fr);gap:28px;align-items:start}
+.library .directory{position:sticky;top:95px}
+.library .directory a{display:flex;gap:14px;padding:16px;border-left:3px solid var(--line)}
+.library .directory [aria-current]{background:var(--bg2);color:var(--accent);border-color:currentColor;font-weight:650}
+.library article{background:var(--bg2);border-radius:14px;padding:24px;min-width:0;max-width:none}
+.library h2{margin:4px 0;font-size:23px;line-height:1.45;text-wrap:balance}
+.library p{margin:7px 0;color:var(--soft);font-size:16px;line-height:1.65}
+.library .file-note{font-size:14px}.library small{color:var(--gold);font-size:14px}
+.prompt-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0}
+.prompt-actions button{color:var(--bg);font-size:16px}
+.library details{padding:0;border-top:1px solid var(--line);border-bottom:0}
+.library summary{color:var(--accent);font-size:16px;padding:14px 30px 14px 0}
+.library summary:after{top:14px}
+.library pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;margin:0;max-width:66ch}
+@media(max-width:700px){.library{grid-template-columns:100%;gap:16px}.library .directory{position:static}.library .directory a{padding:9px 12px}.library article{padding:18px}.library-title{margin:10px 0 14px}}
