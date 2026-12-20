@@ -42,7 +42,7 @@ const channels=[
 ['蒼月喵｜生活與遊戲','回到最早放遊戲和生活紀錄的地方。',[['YouTube @mikelily',yt+'mikelily']]]]
 const intro=(title,lead='')=>'<h1>'+title+'</h1><p class="lead">'+lead+'</p>'
 const start=(t,id,l)=>'<div class="sub"><h2>'+t+'</h2><a href="#'+id+'">'+l+' →</a></div>'
-const pair=()=>'<div class="pair">'+['sd','fm'].map((k,i)=>'<a class="feature" href="'+k+'.html"><canvas aria-hidden="true"></canvas><small>'+(i?'09.04 — 09.06　｜　12 段':'12.19　｜　15 段')+'</small><h3>'+routes[k]+'</h3><b>'+(i?'從 x402 到 AI 影像':'從白模運鏡到八小節旋律')+'　→</b></a>').join('')+'</div>'
+const pair=()=>'<div class="pair">'+['sd','fm'].map((k,i)=>'<a class="feature" href="'+k+'.html"><canvas aria-hidden="true"></canvas><small>'+(i?'09.04 — 09.06　｜　12 段':'12.19　｜　15 段')+'</small><h3>'+routes[k]+'</h3><b>'+(i?'從 x402 到 AI 影像':'從白模運鏡到八小節旋律')+'　→</b></a>').join('')+courseCards.map(([k,t,d,l,n])=>'<a class="feature '+k+'" href="'+k+'.html"><canvas aria-hidden="true"></canvas><small>'+d+'　｜　'+n+' 段</small><h3>'+t+'</h3><b>'+l+'　→</b></a>').join('')+'</div>'
 const tile=(title,desc,img,url)=>'<a class="tile" href="'+url+'" '+(url.startsWith('http')?'target="_blank" rel="noreferrer"':'')+'><img alt="" loading="lazy" src="assets/'+img+'.jpg"><h3>'+title+'</h3><p>'+desc+'</p></a>'
 const tutorials=()=>'<div class="grid">'+guides.map(([t,l,p],i)=>tile(t,l,p,'#guide/'+i)).join('')+'</div>'
 const show=(t,d,u)=>'<a class="row" href="'+u+'" '+(u.startsWith('http')?'target="_blank" rel="noreferrer"':'')+'><span><b>'+t+'</b><p>'+d+'</p></span><span>'+(u.startsWith('http')?'↗':'→')+'</span></a>'
@@ -63,9 +63,9 @@ function guide(i){if(!guides[i])return lib('guide')+intro('實作教學')+'<div 
 function catalog(){const cats=['全部',...new Set(projects.map(x=>x[0]))];return intro('作品分享','我們做過的網站與小實驗，點選後會在新分頁開啟。')+filters(cats)+'<div class="grid">'+projects.map(([g,t,d,s,img])=>img?'<div data-cat="'+cats.indexOf(g)+'">'+tile(t,d,img,base(s))+'</div>':'').join('')+'</div>'+projects.map(([g,t,d,s,img])=>!img?'<div data-cat="'+cats.indexOf(g)+'">'+show(t,d,base(s))+'</div>':'').join('')}
 const sticker=(x)=>'<a class="row line" href="'+x[1]+'" target="_blank" rel="noreferrer">'+(x[2]?'<img loading="lazy" alt="" src="'+x[2]+'">':'')+'<b>'+x[0]+'</b><span>LINE ↗</span></a>'
 const support=()=>intro('支持我們','如果一篇筆記省下你的摸索時間，或有一首歌剛好陪你度過了一晚，歡迎把它分享給朋友。')+'<section class="section">'+start('把我們帶進聊天室','line','看 14 套貼圖')+stickers.slice(0,3).map(sticker).join('')+'</section><section class="section"><h2>請我們喝杯咖啡</h2><p>點圖片放大，以對應 App 掃碼。送出前請自行確認收款對象、幣別與金額。</p><div class="grid qr">'+[['OKX Pay','okx-pay'],['Binance Pay','binance-pay']].map(([t,f])=>'<div><h3>'+t+'</h3><a target="_blank" href="assets/'+f+'.jpg"><img loading="lazy" alt="'+t+' 收款碼" src="assets/'+f+'.jpg"></a></div>').join('')+'</div></section><section class="section qr"><h2>OKX Card 申請邀請</h2><p>我自己有在用 OKX Card。最方便的是，暫時用不到的 USDG 放在 OKX Pay 裡可以累積獎勵，要買東西時，我就用 Apple Pay 感應付款。</p><div class="cardperks"><p><strong>4% 年化獎勵</strong>一般用戶完成身分驗證、啟用 Pay，並在 X Layer 持有至少 1 USDG，前 10,000 USDG 適用 4% 年化獎勵率。獎勵率會變動，並非保證利息。</p><p><strong>2% 消費回饋</strong>一般用戶用 OKX Card 扣款 USDG，符合資格的消費可獲 2% 回饋，每月上限為等值 5 美元的 USDG。</p></div><p>用 Android 的朋友也可以試試 Google Pay。把符合資格的 OKX Card 加入 Google 錢包，開啟 NFC 並設為預設感應支付錢包，就能在支援感應付款的店家使用。</p><p class="muted">可用功能與獎勵依地區、卡片及帳戶資格而異，請以 App 顯示為準。穩定幣仍有價格波動風險。</p><p>這是辦卡推薦連結，不會匯款給我們。若使用邀請碼 20026284，我們可能獲得推薦獎勵。</p><img loading="lazy" src="assets/okx-card.jpg" alt="OKX Card 申請邀請碼">'+ref([['前往申請','https://okx.com/join/20026284'],['手機支付','https://www.okx.com/zh-hant/help/whats-okx-card'],['年化獎勵','https://www.okx.com/zh-hant/help/adjustment-to-usdg-rewards-apy-in-okx-pay'],['回饋條件','https://www.okx.com/zh-hant/help/okx-card-cashback-program-faq'],['官方費用說明','https://www.okx.com/zh-hant/help/what-fees-apply-when-im-using-my-okx-card']])+'</section>'+show('訂閱與分享','到 YouTube、Podcast 聽聽我們，也歡迎轉貼給朋友。','#channels')
-const pages={home,learn:()=>lib('learn')+intro('上課筆記','從活動日程找到想聽的講者，從工具名稱回到當時的案例。')+'<div class="section">'+pair()+'</div>'+show('跟著做一次','剪 Podcast、架節目網站、製作 MV。','#guide')+show('找當天提過的工具','GitHub、講者網站與技術文件。','#tools'),tools:toolsPage,guide,projects:catalog,channels:()=>intro('頻道與節目')+channels.map(([t,d,r])=>'<section class="section"><h2>'+t+'</h2><p>'+d+'</p>'+ref(r)+'</section>').join(''),support,line:()=>'<a class="a" href="#support">← 支持我們</a>'+intro('LINE 貼圖圖鑑','點各套名稱前往 LINE STORE。')+ref([['羊咩咩貼圖展',base('azuremoon-lamb-gallery')],['創作者商店','https://store.line.me/stickershop/author/1080803/zh-Hant']])+stickers.map(sticker).join(''),about:()=>intro('月光下的工程師與音樂家','一個人習慣拆開流程，一個人習慣聽旋律。錄音鍵按下去，我們就從今天發生的小事聊起。')+bio()+show('一起聽 Penny 喵喵 Talk','從一趟旅行、一頓飯開始。',penny)+show('一起看我們做的東西','把聲音畫成故事，把旅程做成網站。','#projects')}
+const pages={home,learn:()=>lib('learn')+intro('上課筆記','從 AI 年會與未來祭，到塔羅、靈氣和銀河紅月。選一堂課，跟著錄音波形找重點。')+'<div class="section">'+pair()+'</div>'+show('跟著做一次','剪 Podcast、架節目網站、製作 MV。','#guide')+show('找當天提過的工具','GitHub、講者網站與技術文件。','#tools'),tools:toolsPage,guide,projects:catalog,channels:()=>intro('頻道與節目')+channels.map(([t,d,r])=>'<section class="section"><h2>'+t+'</h2><p>'+d+'</p>'+ref(r)+'</section>').join(''),support,line:()=>'<a class="a" href="#support">← 支持我們</a>'+intro('LINE 貼圖圖鑑','點各套名稱前往 LINE STORE。')+ref([['羊咩咩貼圖展',base('azuremoon-lamb-gallery')],['創作者商店','https://store.line.me/stickershop/author/1080803/zh-Hant']])+stickers.map(sticker).join(''),about:()=>intro('月光下的工程師與音樂家','一個人習慣拆開流程，一個人習慣聽旋律。錄音鍵按下去，我們就從今天發生的小事聊起。')+bio()+show('一起聽 Penny 喵喵 Talk','從一趟旅行、一頓飯開始。',penny)+show('一起看我們做的東西','把聲音畫成故事，把旅程做成網站。','#projects')}
 const dlg=$('dialog'),input=$('input')
-const records=[...Object.entries(routes).map(([k,v])=>[v,['fm','sd'].includes(k)?k+'.html':'#'+k]),...notes.map((n,i)=>[n[1]+'｜'+n[2],noteID(i),n.join(' ')]),...activeTools.map(([l,u,i])=>[l,'#tools/t'+i,u]),...guides.map((g,i)=>[g[0],'#guide/'+i,g.join(' ')]),...projects.map(a=>[a[1],base(a[3]),a[2]]),...channels.map(a=>[a[0],'#channels',a[1]]),...stickers.map(a=>[a[0],a[1]])]
+const records=[...courseIndex,...Object.entries(routes).map(([k,v])=>[v,['fm','sd'].includes(k)?k+'.html':'#'+k]),...notes.map((n,i)=>[n[1]+'｜'+n[2],noteID(i),n.join(' ')]),...activeTools.map(([l,u,i])=>[l,'#tools/t'+i,u]),...guides.map((g,i)=>[g[0],'#guide/'+i,g.join(' ')]),...projects.map(a=>[a[1],base(a[3]),a[2]]),...channels.map(a=>[a[0],'#channels',a[1]]),...stickers.map(a=>[a[0],a[1]])]
 function results(){let terms=input.value.trim().toLowerCase().split(/\s+/);$('#results').innerHTML=records.filter(r=>terms.every(t=>r.join(' ').toLowerCase().includes(t))).map(([l,u])=>u.startsWith('http')?out(u,l):'<a href="'+u+'">'+l+'</a>').join('')||'<p>找不到符合的內容，試試「剪輯」或「Suno」。</p>'}
 input.oninput=results;$('#find').onclick=()=>{input.value='';results();dlg.showModal();input.focus()}
 function theme(v){document.body.classList.toggle('light',v);$('#theme').textContent=v?'☾':'☼';try{localStorage.labTheme=v?'light':'dark'}catch{}}
@@ -73,7 +73,7 @@ try{theme(localStorage.labTheme==='light')}catch{}
 $('#theme').onclick=()=>theme(!document.body.classList.contains('light'))
 const menu=$('#menu');menu.onclick=()=>menu.setAttribute('aria-expanded',$('nav').classList.toggle('show'))
 function render(){
- let [k,arg]=location.hash.slice(1).split('/');if(['sd','fm'].includes(k)){location.replace(arg&&/^\d+$/.test(arg)?noteID(Number(arg)):k+'.html');return}if(!Object.hasOwn(pages,k))k='home'
+ let [k,arg]=location.hash.slice(1).split('/');if(k==='study'){location.replace(['tarot.html#s04','tarot.html','reiki.html','reiki.html#s04','moon.html'][arg]||'#learn');return}if(['sd','fm'].includes(k)){location.replace(arg&&/^\d+$/.test(arg)?noteID(Number(arg)):k+'.html');return}if(!Object.hasOwn(pages,k))k='home'
  document.title=(k==='home'?'蒼月喵研究室':routes[k])+' · Luna Taby Lab'
  $('nav').classList.remove('show');menu.setAttribute('aria-expanded','false')
  document.querySelectorAll('nav a').forEach(a=>{const current=a.hash==='#'+(['guide','sd','fm','tools'].includes(k)?'learn':k==='line'?'support':k);if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
@@ -89,7 +89,19 @@ window.onhashchange=render
 function draw(){
  let seed=337,rand=()=>((seed=seed*16807%2147483647)/2147483647)
  function setup(c){let w=c.clientWidth,h=c.clientHeight,r=Math.min(2,devicePixelRatio);c.width=w*r;c.height=h*r;let g=c.getContext('2d');g.scale(r,r);return [g,w,h]}
- document.querySelectorAll('.feature canvas').forEach((c,j)=>{let [g,w,h]=setup(c);for(let i=0;i<40;i++){g.beginPath();for(let x=0;x<w;x+=2){let y=j?h*1.36-i*3-100*Math.cos(x/w*5+i*.024)+35*Math.sin(x/w*7+i*.055):h*.9+i*2+Math.sin(x*.017+i*.066)*h*.29-75*Math.exp(-Math.pow((x/w-.94)*6,2));g.lineTo(x,y)}g.strokeStyle=j?'#9bafff88':'#82e2d8a0';g.lineWidth=.8;g.stroke()}})
+ document.querySelectorAll('.feature canvas').forEach((c,j)=>{let [g,w,h]=setup(c);
+ if(j>1){
+  g.strokeStyle=['#e6bafa88','#8addca88','#ffb59999'][j-2];g.lineWidth=.9
+  for(let i=0;i<32;i++){
+   g.beginPath()
+   if(j===2){g.save();g.translate(w*.86,h*1.23);g.rotate(-1+i*.048);g.roundRect(-w*.1,-h*.98,w*.2,h,8);g.restore()}
+   if(j===3)g.ellipse(w*.85,h*.84,16+i*5,6+i*2.6,-.64,0,Math.PI*2)
+   if(j===4)g.arc(w*.79+i*1.2,h*.55,h*(.23+i*.017),0,Math.PI*2)
+   g.stroke()
+  }
+  return
+ }
+ for(let i=0;i<40;i++){g.beginPath();for(let x=0;x<w;x+=2){let y=j?h*1.36-i*3-100*Math.cos(x/w*5+i*.024)+35*Math.sin(x/w*7+i*.055):h*.9+i*2+Math.sin(x*.017+i*.066)*h*.29-75*Math.exp(-Math.pow((x/w-.94)*6,2));g.lineTo(x,y)}g.strokeStyle=j?'#9bafff88':'#82e2d8a0';g.lineWidth=.8;g.stroke()}})
  if(!$('#sky'))return
  let [g,w,h]=setup($('#sky')),mob=w<=700,x=mob?w*.55:w*.5+Math.min(w*.243,348),y=mob?h-148:h*.458,r=mob?93:Math.min(h*.317,w*.137)
  const glow=(rad,col)=>{let f=g.createRadialGradient(x,y,0,x,y,rad);f.addColorStop(0,col);f.addColorStop(1,'#0a172900');g.fillStyle=f;g.fillRect(0,0,w,h)}

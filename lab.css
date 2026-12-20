@@ -4,3 +4,6 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{body{--ink:black!important;--soft:#333!important;--accent:#15666b!important;--gold:#333!important;--bg:white!important}header,footer,.tabs,.actions,dialog{display:none!important}details{break-inside:avoid}}
 .cardperks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin:24px 0}.cardperks strong{display:block;font-size:1.35rem;margin-bottom:8px}.cardperks~p{margin:14px 0;max-width:68ch}
+.feature.tarot{background:#402752}.feature.reiki{background:#11463f}.feature.moon{grid-column:1/-1;background:#692538}
+.feature:is(.tarot,.moon,.reiki) canvas{mask-image:linear-gradient(90deg,transparent 15%,black 90%)}
+.feature:is(.tarot,.moon,.reiki) b{max-width:80%}
