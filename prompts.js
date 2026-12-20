@@ -23,23 +23,65 @@ const labPrompts = [{
 只做試聽和推薦，不操作官方下載、付費生成、按讚或發布。錄音僅供分析，正式發行使用官方音源。請把工具和操作步驟留在本機供下次使用。`
 }]
 
+labPrompts.push({
+  id: 'direct-shot-tension',
+  version: '0.1',
+  title: '鏡頭張力導演',
+  description: '我們把網路上關於動畫透視、動作設計和聲音節奏的資料，整理成這個 Codex Skill。給它一張首幀、一段故事或現有分鏡，就能協助撰寫和調整可靈（Kling 4.5）的影片提示詞。',
+  note: '已試寫提示詞，尚未用可靈 4.5 生成影片驗證。歡迎先參考使用。',
+  text: `請擔任「鏡頭張力導演」，依據我提供的首幀、故事或原稿，幫我寫出適合可靈 Kling 4.5 的影片提示詞。只提供文字，不代為生成或上傳素材。
+
+先看首幀已發生的動作，再決定下一拍。若沒有圖片，可從文字起稿。多張候選請分開判斷，說明是否要修圖或只需調整開場。不要讓已接觸的物件倒退重來。
+
+保留我的角色、場景、片長、故事結局與聲音要求。依需要選擇下列方法：
+1. 用同一畫面的近物細節、遠方特徵和固定參照物表達透視。交代目標在哪裡、彼此距離如何改變。
+2. 找出支點、重心、發力方向與延遲反應。允許衣角或動作線暫時拉長，接觸與回穩時要認得角色、手勢與道具。
+3. 一鏡先保留一個主動作。最重要的接觸才考慮短促改變畫法，說清楚什麼時候回到原本的畫風。安靜場景也能靠停頓建立張力。
+4. 寫出哪些聲音消失、留下什麼，以及在哪個動作恢復。若指定完全靜音，就不要加心跳或音效。
+
+請先給我可直接使用的完整提示詞，再用繁體中文簡述重要調整和驗收重點。需要時另列負面詞。若指定影片長度，檢查時間銜接。沒看過成片時，不要聲稱已實測效果。
+
+我的故事、片長或原始提示詞如下：`
+})
+
+function tensionGuide(item) {
+  const file = 'downloads/' + item.id + '-v' + item.version
+  return `<div class="prompt-actions">
+    <a class="cta" download href="${file}.zip">下載 Skill（ZIP）</a>
+    <button class="a" aria-live="polite">複製通用提示詞</button>
+    <a class="a" download href="${file}.txt">下載 TXT</a>
+    <a class="a" href="https://github.com/mikelily/mooncat-skills" target="_blank" rel="noopener noreferrer">GitHub 原始檔 ↗</a>
+  </div>
+  <h3>第一拍怎麼接？</h3>
+  <p>假設首幀裡，腳尖已經碰到水面。只寫「少女衝進水坑」，可能讓動作重來一次。試著從這一刻接下去。</p>
+  <blockquote>腳尖壓下，水珠擦過低處的鏡頭。遠方的橋墩仍在原位，她的身影從水花後方衝出。鞋底離地後，才聽見水珠落回水面。</blockquote>
+  <details><summary>用 Codex 安裝與試用</summary>
+    <p>下載 ZIP 並解壓縮。先檢查內容，把整個 <code>direct-shot-tension</code> 資料夾放到家目錄下的 <code>.agents/skills/</code>。確認技能資料夾內直接看得到 <code>SKILL.md</code>。如果清單未更新，重新啟動 Codex。</p>
+    <p>裝好後可以這樣說</p><pre>$direct-shot-tension 請比對首幀與原稿，保留故事結局，只調整開場 6 秒的動作與聲音。先不要生成影片。</pre>
+    <p>只寫提示詞時，不需要其他技能。<a class="a" href="https://developers.openai.com/codex/skills/" target="_blank" rel="noopener noreferrer">Codex 安裝說明 ↗</a></p>
+  </details>
+  <details><summary>免安裝，查看通用提示詞</summary><p>把這段貼到 AI 對話，再附上你的故事或首幀。圖片分析需要支援看圖的工具。</p><pre data-prompt></pre></details>
+  <p class="tip-link">免費使用。若它幫你省下了調整鏡頭的時間，歡迎<a class="a" href="#support">請我們喝杯咖啡 →</a></p>`
+}
+
 function selectedPrompt(id) {
   return labPrompts.find(p => p.id === id) || labPrompts[0]
 }
 function promptLibrary(id) {
   const item = selectedPrompt(id)
+  const tension = item.id === 'direct-shot-tension'
   return lib('prompts') + `<h1 class="library-title">指令庫</h1>
   <div class="library">
     <div class="directory" role="navigation" aria-label="指令目錄">
       ${labPrompts.map((p,i)=>`<a href="#prompts/${p.id}" ${p===item?'aria-current="page"':''}><small>${String(i+1).padStart(2,'0')}</small>${p.title}</a>`).join('')}
     </div>
     <article>
-      <small>${item.guide==null?'音樂　/　完整流程':'Podcast　/　完整流程'}</small>
+      <small>${tension?'影片　/　Codex Skill　·　v'+item.version+'　·　待實測':item.guide==null?'音樂　/　完整流程':'Podcast　/　完整流程'}</small>
       <h2>${item.title}</h2><p>${item.description}</p>
       ${item.note?`<p class="file-note">${item.note}</p>`:''}
-      ${item.guide==null ? `
+      ${tension ? tensionGuide(item) : item.guide==null ? `
       <div class="prompt-actions"><button class="cta" aria-live="polite">複製指令</button></div>
-      <details><summary>查看完整指令</summary><pre></pre></details>` : `
+      <details><summary>查看完整指令</summary><pre data-prompt></pre></details>` : `
       <div class="pod-links"><a href="#guide/${item.guide}">實作教學 →</a>${out(item.guide?penny:edit+'/#edits','示範網站')}</div>
       <div class="pod-links">${podcastFiles(item.guide)}</div>
       ${podcastCopies(item.guide)}`}
@@ -48,7 +90,7 @@ function promptLibrary(id) {
 }
 function bindPrompts(id) {
   if (selectedPrompt(id).guide!=null) return
-  const pre = document.querySelector('.library pre')
+  const pre = document.querySelector('.library [data-prompt]')
   if (!pre) return
   pre.textContent = selectedPrompt(id).text
   document.querySelector('.prompt-actions button').onclick = async function(){

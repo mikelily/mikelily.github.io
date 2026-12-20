@@ -56,3 +56,12 @@
 .library .pod-row pre{background:var(--bg)}
 .pod-copies [role=status]{font-size:14px;color:var(--accent)}
 @media(max-width:760px){.pod-hero,.pod dl{grid-template-columns:100%;gap:12px}.pod dd{margin-bottom:10px}.pod li{padding-left:40px}.pod-hero figure,.pod-hero img{max-width:420px;margin:auto}.pod section{padding:24px 0}.pod-row pre,.library .pod-row pre{padding:10px;font-size:16px}}
+
+.library article:has(.tip-link){overflow-wrap:anywhere}
+.library .prompt-actions a.cta{color:var(--bg);font-size:16px}
+.library .prompt-actions a.cta:hover{color:#102638}
+.library .prompt-actions button.a{color:var(--accent);font-weight:650}
+.library h3{margin:22px 0 4px;font-size:18px}
+.library blockquote{margin:12px 0 18px;padding:8px 16px;border-left:3px solid var(--gold)}
+.library .tip-link{border-top:1px solid var(--line);padding-top:16px;margin:0}
+.library p.tip-link a{font-weight:650}
